@@ -1,553 +1,708 @@
 
+/* =========================================
+   5-PANEL 3D PROJECT CAROUSEL
+========================================= */
+
+.three-cube-stage {
+  --card-width: 290px;
+  --card-height: 360px;
+  --carousel-radius: calc(var(--card-width) * 0.740);
+
+  position: relative;
+  width: 100%;
+  max-width: 950px;
+  height: 440px;
+  margin: 0 auto;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  perspective: 1400px;
+  perspective-origin: center center;
+
+  overflow: visible;
+  outline: none;
+}
+
+.carousel-scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+
+  transform-style: preserve-3d;
+}
+
+.three-cube.carousel-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: var(--card-width);
+  height: var(--card-height);
+
+  transform:
+    translate(-50%, -50%)
+    rotateY(var(--carousel-rotation, 0deg));
+
+  transform-style: preserve-3d;
+  transform-origin: center center;
+
+  transition:
+    transform 1.2s cubic-bezier(0.22, 0.75, 0.25, 1);
+
+  will-change: transform;
+}
+
+/* =========================================
+   PROJECT CARDS
+========================================= */
+
+.carousel-project-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: var(--card-width);
+  height: var(--card-height);
+
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(34, 211, 238, 0.75);
+  border-radius: 14px;
+
+  background: #101d32;
+  color: #f8fafc;
+
+  box-shadow:
+    0 0 20px rgba(34, 211, 238, 0.15),
+    0 0 45px rgba(34, 211, 238, 0.08);
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+
+  transform:
+    rotateY(var(--card-angle))
+    translateZ(var(--carousel-radius));
+}
+
+/* =========================================
+   PROJECT IMAGE
+========================================= */
+
+.carousel-project-card .cube-project-image {
+  position: relative;
+  width: 100%;
+  height: 125px;
+
+  flex-shrink: 0;
+  overflow: hidden;
+
+  background: #17263d;
+}
+
+.carousel-project-card .cube-project-image img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  transition: transform 0.4s ease;
+}
+
+.carousel-project-card:hover .cube-project-image img {
+  transform: scale(1.05);
+}
+
+/* =========================================
+   PROJECT NUMBER
+========================================= */
+
+.carousel-project-card .cube-project-number {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+
+  padding: 5px 8px;
+
+  border: 1px solid rgba(34, 211, 238, 0.6);
+  border-radius: 5px;
+
+  background: rgba(15, 23, 42, 0.88);
+  color: #22d3ee;
+
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   PROJECT CONTENT
+========================================= */
+
+.carousel-project-card .cube-project-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  min-height: 0;
+  padding: 14px;
+}
+
+.carousel-project-card .cube-project-content h3 {
+  margin: 0 0 8px;
+
+  color: #22d3ee;
+
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.carousel-project-card .cube-project-content p {
+  margin: 0 0 12px;
+
+  color: #cbd5e1;
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   TECHNOLOGY TAGS
+========================================= */
+
+.carousel-project-card .cube-project-tech {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.carousel-project-card .cube-project-tech span {
+  display: inline-block;
+
+  padding: 5px 7px;
+
+  border: 1px solid rgba(34, 211, 238, 0.25);
+  border-radius: 5px;
+
+  background: rgba(34, 211, 238, 0.08);
+  color: #a5f3fc;
+
+  font-size: 9px;
+  font-weight: 500;
+}
+
+/* =========================================
+   GITHUB BUTTON
+========================================= */
+
+.carousel-project-card .cube-project-github {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+  width: fit-content;
+
+  margin-top: auto;
+  padding: 8px 12px;
+
+  border-radius: 7px;
+
+  background: #22d3ee;
+  color: #0f172a;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  text-decoration: none;
+
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.carousel-project-card .cube-project-github:hover {
+  background: #67e8f9;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   CAROUSEL CONTROLS
+========================================= */
+
+.cube-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 22px;
+  margin-top: 12px;
+}
+
+.cube-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  border: 1px solid rgba(34, 211, 238, 0.6);
+  border-radius: 50%;
+
+  background: transparent;
+  color: #22d3ee;
+
+  font-size: 25px;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.cube-arrow:hover {
+  background: #22d3ee;
+  color: #0f172a;
+  transform: scale(1.08);
+}
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+.cube-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+}
+
+.cube-dot {
+  width: 9px;
+  height: 9px;
+
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+
+  background: #64748b;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.cube-dot.active {
+  width: 23px;
+
+  border-radius: 10px;
+  background: #22d3ee;
+}
+
+.cube-dot:hover {
+  background: #22d3ee;
+}
+
+/* =========================================
+   CAROUSEL INSTRUCTION
+========================================= */
+
+.cube-instruction {
+  margin-top: 17px;
+
+  color: var(--muted-text, #cbd5e1);
+
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .three-cube-stage {
+    --card-width: 250px;
+    --card-height: 330px;
+    --carousel-radius: calc(var(--card-width) * 0.740);
+
+    height: 420px;
+    perspective: 1150px;
+  }
+
+  .carousel-project-card {
+    border-radius: 12px;
+  }
+
+  .carousel-project-card .cube-project-image {
+    height: 110px;
+  }
+
+  .carousel-project-card .cube-project-content {
+    padding: 12px;
+  }
+
+  .carousel-project-card .cube-project-content h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+  }
+
+  .carousel-project-card .cube-project-content p {
+    font-size: 10px;
+    margin-bottom: 9px;
+  }
+
+  .carousel-project-card .cube-project-tech {
+    gap: 5px;
+    margin-bottom: 9px;
+  }
+
+  .carousel-project-card .cube-project-tech span {
+    padding: 4px 6px;
+    font-size: 8px;
+  }
+
+  .carousel-project-card .cube-project-github {
+    padding: 7px 10px;
+    font-size: 10px;
+  }
+}
+
+
+/* =========================================
+   MOBILE - FINAL RESPONSIVE VERSION
+========================================= */
+
+@media (max-width: 480px) {
+  .projects {
+    padding: 60px 4% 45px;
+    overflow: hidden;
+  }
+
+  /* SECTION HEADING */
+
+  .projects-heading {
+    width: 100%;
+    margin: 0 auto 18px;
+    padding: 0 5px;
+    text-align: center;
+  }
+
+  .projects-subtitle {
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  .projects-heading h2 {
+    font-size: 25px;
+    line-height: 1.2;
+    margin-bottom: 9px;
+    text-align: center;
+  }
+
+  .projects-heading p {
+    max-width: 285px;
+    margin: 0 auto;
+    font-size: 11px;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  /* CAROUSEL STAGE */
+
+  .three-cube-stage {
+    --card-width: 195px;
+    --card-height: 255px;
+    --carousel-radius: calc(var(--card-width) * 0.740);
+
+    position: relative;
+    width: 100%;
+    height: 300px;
+    margin: 0 auto;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    perspective: 850px;
+    perspective-origin: center center;
+
+    overflow: visible;
+  }
+
+  .carousel-scene {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+  }
+
+  /* ROTATING CAROUSEL */
+
+  .three-cube.carousel-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: var(--card-width) !important;
+    height: var(--card-height) !important;
+
+    transform: translate(-50%, -50%)
+      rotateY(var(--carousel-rotation, 0deg));
+
+    transform-style: preserve-3d;
+    transform-origin: center center;
+
+    transition: transform 1s cubic-bezier(0.22, 0.75, 0.25, 1);
+  }
+
+  /* PROJECT CARDS */
+
+  .carousel-project-card {
+    width: var(--card-width) !important;
+    height: var(--card-height) !important;
+
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  /* PROJECT IMAGE */
+
+  .carousel-project-card .cube-project-image {
+    width: 100%;
+    height: 150px;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .carousel-project-card .cube-project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .carousel-project-card .cube-project-number {
+    top: 6px;
+    left: 6px;
+    padding: 3px 5px;
+    font-size: 7px;
+  }
+
+  /* PROJECT CONTENT */
+
+  .carousel-project-card .cube-project-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    padding: 9px;
+  }
+
+  .carousel-project-card .cube-project-content h3 {
+    font-size: 12px;
+    line-height: 1.3;
+    margin-bottom: 5px;
+  }
+
+  .carousel-project-card .cube-project-content p {
+    font-size: 8px;
+    line-height: 1.45;
+    margin-bottom: 6px;
+  }
+
+  /* TECHNOLOGY TAGS */
+
+  .carousel-project-card .cube-project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+
+  .carousel-project-card .cube-project-tech span {
+    padding: 3px 5px;
+    font-size: 7px;
+    border-radius: 4px;
+  }
+
+  /* GITHUB BUTTON */
+
+  .carousel-project-card .cube-project-github {
+    width: fit-content;
+    margin-top: auto;
+    padding: 6px 8px;
+    gap: 5px;
+    font-size: 8px;
+    border-radius: 5px;
+  }
+
+  /* CONTROLS */
+
+  .cube-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 5px;
+  }
+
+  .cube-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 17px;
+  }
+
+  .cube-pagination {
+    gap: 6px;
+  }
+
+  .cube-dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .cube-dot.active {
+    width: 16px;
+  }
+
+  .cube-instruction {
+    margin-top: 9px;
+    padding: 0 8px;
+    font-size: 9px;
+    line-height: 1.4;
+    text-align: center;
+  }
+}
+
+/* =========================================
+   EXTRA SMALL MOBILE - 350px AND BELOW
+========================================= */
+
+@media (max-width: 350px) {
+  .three-cube-stage {
+    --card-width: 180px;
+    --card-height: 240px;
+    --carousel-radius: calc(var(--card-width) * 0.740);
+
+    height: 280px;
+    perspective: 780px;
+  }
+
+  .carousel-project-card .cube-project-image {
+    height: 65px;
+  }
+
+  .carousel-project-card .cube-project-content {
+    padding: 8px;
+  }
+
+  .carousel-project-card .cube-project-content h3 {
+    font-size: 11px;
+  }
+
+  .carousel-project-card .cube-project-content p {
+    font-size: 7.5px;
+  }
+
+  .carousel-project-card .cube-project-tech span {
+    font-size: 6.5px;
+    padding: 3px 4px;
+  }
+
+  .carousel-project-card .cube-project-github {
+    font-size: 7.5px;
+    padding: 5px 7px;
+  }
+
+  .projects-heading h2 {
+    font-size: 23px;
+  }
+
+  .cube-controls {
+    gap: 10px;
+  }
+
+  .cube-arrow {
+    width: 29px;
+    height: 29px;
+    font-size: 16px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .three-cube.carousel-ring {
+    transition: none;
+  }
+
+  .carousel-project-card .cube-project-image img,
+  .cube-arrow,
+  .carousel-project-card .cube-project-github {
+    transition: none;
+  }
+}
+
+
+/* =========================================
+   PROJECT SECTION ALIGNMENT
+========================================= */
+
 .projects {
-  min-height: 100vh;
-  padding: 100px 8%;
-  background: var(--section-bg);
-  color: var(--text);
+  width: 100%;
+  text-align: center;
 }
 
 .projects-container {
   width: 100%;
-  max-width: 1400px;
+  max-width: 1200px;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .projects-heading {
-  max-width: 650px;
+  width: 100%;
+  max-width: 750px;
   margin: 0 auto 35px;
+  text-align: center !important;
+}
+
+.projects-heading h2 {
+  width: 100%;
   text-align: center;
+  font-size: clamp(28px, 5vw, 46px);
+  margin: 0 0 14px;
 }
 
-.projects-eyebrow {
-  display: inline-block;
-  margin-bottom: 12px;
-  color: var(--accent);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 3px;
-}
-
-.projects-container h2 {
-  margin: 0 0 16px;
-  color: var(--accent);
+.projects-heading p {
+  width: 100%;
   text-align: center;
-  font-size: clamp(32px, 4vw, 48px);
-  line-height: 1.2;
-}
-
-.projects-heading > p {
-  color: var(--text-secondary);
+  margin: 0 auto;
+  font-size: 15px;
   line-height: 1.7;
 }
 
-/* ================================
-   COVERFLOW STAGE
-================================ */
-
-.coverflow {
-  width: 100%;
-  padding: 15px 0 12px;
-  overflow: hidden;
+.projects-heading h2 {
+  color: #22d3ee;
 }
 
-.coverflow-stage {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 620px;
-  perspective: 1200px;
-  transform-style: preserve-3d;
-  isolation: isolate;
-}
-
-/* Cards are positioned and animated by Framer Motion */
-
-.coverflow-stage .project-card-motion {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: min(58%, 390px);
-  min-width: 0;
-  margin: 0;
-  transform-style: preserve-3d;
-  transform-origin: center center;
-  backface-visibility: hidden;
-  cursor: pointer;
-
-  /* Keep the card centered; Framer Motion controls
-     horizontal movement, scale and 3D rotation. */
-  translate: -50% -50%;
-
-  transition:
-    border-color 300ms ease,
-    box-shadow 300ms ease;
-}
-
-/* Selected center card */
-
-.coverflow-stage .project-card-motion.coverflow-active {
-  border-color: var(--accent);
-  box-shadow:
-    0 20px 55px var(--shadow),
-    0 0 25px rgba(34, 211, 238, 0.18);
-}
-
-/* ================================
-   CARD GLOW
-================================ */
-
-.project-card {
-  display: flex;
-  flex-direction: column;
-  isolation: isolate;
-  overflow: hidden;
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  box-shadow: 0 8px 24px transparent;
-}
-
-.project-card-motion::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  border-radius: inherit;
-  pointer-events: none;
-
-  background: radial-gradient(
-    350px circle at var(--glow-x, 50%) var(--glow-y, 50%),
-    rgba(34, 211, 238, 0.16),
-    transparent 70%
-  );
-
-  opacity: 0;
-  transition: opacity 250ms ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .project-card-motion:hover {
-    border-color: var(--accent);
-  }
-
-  .project-card-motion:hover::before {
-    opacity: 1;
-  }
-}
-
-/* ================================
-   PROJECT IMAGE
-================================ */
-
-.project-image-wrap {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 5 / 3;
-  background: var(--card-bg);
-}
-
-.project-card img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  user-select: none;
-
-  transition:
-    transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1),
-    filter 400ms ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .project-card-motion:hover .project-image-wrap img {
-    transform: scale(1.05);
-    filter: saturate(1.08);
-  }
-}
-
-/* Project number badge */
-
-.project-number {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  z-index: 2;
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 36px;
-  padding: 6px 10px;
-
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--card-bg);
-  color: var(--accent);
-  font-size: 12px;
-  font-weight: 700;
-}
-
-/* ================================
-   PROJECT CONTENT
-================================ */
-
-.project-content {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 25px;
-}
-
-.project-content h3 {
-  margin: 0 0 15px;
-  color: var(--text);
-  font-size: 21px;
-  line-height: 1.45;
-}
-
-.project-content p {
-  margin: 0;
-  color: var(--text-secondary);
-  line-height: 1.7;
-}
-
-/* ================================
-   TECHNOLOGY TAGS
-================================ */
-
-.tech-stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 20px 0;
-}
-
-.tech-stack span {
-  padding: 6px 12px;
-  border: 1px solid transparent;
-  border-radius: 20px;
-  background: var(--accent);
-  color: var(--bg);
-  font-size: 12px;
-  font-weight: 600;
-  transition: filter 250ms ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .project-card-motion:hover .tech-stack span {
-    filter: brightness(1.08);
-  }
-}
-
-/* ================================
-   GITHUB LINK
-================================ */
-
-.project-links {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
-  width: 100%;
-  margin-top: auto;
-  padding-top: 20px;
-}
-
-.project-links a {
-  position: relative;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--text);
-  font-weight: 600;
-  text-decoration: none;
-  transition: color 250ms ease;
-}
-
-.project-links a:hover {
-  color: var(--accent);
-}
-
-.project-links a:focus-visible,
-.coverflow-controls button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-/* ================================
-   COVERFLOW CONTROLS
-================================ */
-
-.coverflow-controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 24px;
-  margin-top: 12px;
-}
-
-.coverflow-controls > button {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  flex-shrink: 0;
-
-  color: var(--accent);
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  cursor: pointer;
-
-  transition:
-    background 200ms ease,
-    transform 200ms ease,
-    border-color 200ms ease;
-}
-
-.coverflow-controls > button:hover {
-  background: var(--section-bg);
-  border-color: var(--accent);
-  transform: scale(1.08);
-}
-
-.coverflow-indicators {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-}
-
-.coverflow-indicators button {
-  width: 9px;
-  height: 9px;
-  padding: 0;
-  border: 0;
-  border-radius: 10px;
-  background: var(--text-secondary);
-  cursor: pointer;
-  transition:
-    width 250ms ease,
-    background 250ms ease;
-}
-
-.coverflow-indicators button.active {
-  width: 25px;
-  background: var(--accent);
-}
-
-.coverflow-counter {
-  margin: 14px 0 0;
-  color: var(--text-secondary);
-  font-size: 13px;
-  letter-spacing: 3px;
-  text-align: center;
-}
-
-/* ================================
-   TABLET
-================================ */
-
-@media (max-width: 1000px) {
-  .projects {
-    padding-right: 5%;
-    padding-left: 5%;
-  }
-
-  .coverflow-stage {
-    height: 590px;
-  }
-
-  .coverflow-stage .project-card-motion {
-    width: min(65%, 370px);
-  }
-
-  .project-content {
-    padding: 22px;
-  }
-}
-
-/* ================================
-   MOBILE
-================================ */
-
-@media (max-width: 768px) {
-  .projects {
-    min-height: auto;
-    padding: 80px 20px;
-  }
-
-  .projects-heading {
-    margin-bottom: 25px;
-  }
-
-  .coverflow {
-    padding-top: 10px;
-  }
-
-  .coverflow-stage {
-    height: 560px;
-    perspective: 900px;
-  }
-
-  .coverflow-stage .project-card-motion {
-    width: min(76%, 350px);
-  }
-
-  .project-image-wrap {
-    aspect-ratio: 5 / 3;
-  }
-
-  .project-content {
-    padding: 20px;
-  }
-
-  .project-content h3 {
-    font-size: 19px;
-  }
-
-  .project-content p {
-    font-size: 14px;
-  }
-
-  .coverflow-controls {
-    gap: 16px;
-  }
-}
-
-@media (max-width: 480px) {
-  .projects {
-    padding: 70px 14px;
-  }
-
-  .coverflow-stage {
-    height: 525px;
-    perspective: 750px;
-  }
-
-  .coverflow-stage .project-card-motion {
-    width: 82%;
-  }
-
-  .project-content {
-    padding: 17px;
-  }
-
-  .project-content h3 {
-    font-size: 18px;
-  }
-
-  .tech-stack {
-    gap: 8px;
-    margin: 16px 0;
-  }
-
-  .tech-stack span {
-    padding: 5px 9px;
-    font-size: 11px;
-  }
-
-  .coverflow-controls > button {
-    width: 38px;
-    height: 38px;
-  }
-}
-
-/* ================================
-   REDUCED MOTION ACCESSIBILITY
-================================ */
-
-@media (prefers-reduced-motion: reduce) {
-  .project-card,
-  .project-card img,
-  .tech-stack span,
-  .project-links a,
-  .project-number,
-  .project-card-motion::before,
-  .coverflow-controls > button,
-  .coverflow-indicators button {
-    transition: none !important;
-  }
-
-  .project-card-motion::before {
-    display: none;
-  }
-
-  .project-card img {
-    transform: none !important;
-    filter: none !important;
-  }
-}
-
-.project-indicator{
-    min-width: 44px;
-    min-height: 44px;
-    padding: 12px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border: none;
-    background: transparent;
-    cursor: pointer;
-    touch-action: manipulation;
-}
-
-
-/* Carousel indicator container */
-
-.carousel-dots {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 20px;
-}
-
-/* Accessible touch target */
-
-.carousel-dot {
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: transparent;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  cursor: pointer;
-}
-
-/* Visible small dot */
-
-.dot-indicator {
-  width: 10px;
-  height: 10px;
-  display: block;
-  border-radius: 50%;
-  background: #64748b;
-  transition:
-    background 0.25s ease,
-    transform 0.25s ease;
-}
-
-/* Active dot */
-
-.carousel-dot.active .dot-indicator {
-  background: #22d3ee;
-  transform: scale(1.3);
-}
-
-/* Keyboard accessibility */
-
-.carousel-dot:focus-visible {
-  outline: 2px solid #22d3ee;
-  outline-offset: 2px;
+.projects-heading h2 span {
+  color: #22d3ee;
 }

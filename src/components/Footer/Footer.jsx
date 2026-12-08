@@ -3,6 +3,8 @@ import "./Footer.css";
 import {
   FaGithub,
   FaLinkedin,
+  FaEnvelope,
+  FaGlobe,
   FaArrowUp,
 } from "react-icons/fa";
 
@@ -52,6 +54,23 @@ function Footer() {
           >
             <FaLinkedin aria-hidden="true" />
           </a>
+
+            <a
+              href="mailto:vigneshsekar2003s@gmail.com"
+              aria-label="Email"
+            >
+              <FaEnvelope aria-hidden="true" />
+            </a>
+
+            <a
+              href="https://vignesh-sekar-profile.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Portfolio"
+            >
+              <FaGlobe aria-hidden="true" />
+            </a>
+
         </div>
 
         <button

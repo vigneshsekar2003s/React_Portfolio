@@ -38,7 +38,7 @@ function Navbar() {
       }}
     >
       {/* Logo */}
-      <h1 className="logo">PORTFOLIO</h1>
+      <h1 className="logo">VS PORTFOLIO</h1>
 
       {/* Navigation */}
       <ul className={menu ? "nav-links active" : "nav-links"}>

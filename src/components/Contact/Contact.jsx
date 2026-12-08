@@ -3,9 +3,7 @@ import "./Contact.css";
 import { motion } from "framer-motion";
 import {
   FaEnvelope,
-  FaPhoneAlt,
   FaMapMarkerAlt,
-  FaGithub,
   FaLinkedin,
   FaPaperPlane,
 } from "react-icons/fa";
@@ -86,8 +84,8 @@ function Contact() {
             </div>
 
             <div className="info-card">
-              <FaPhoneAlt aria-hidden="true" />
-              <span>+91 9363922536</span>
+              <FaLinkedin aria-hidden="true" />
+              <span>LinkedIn</span>
             </div>
 
             <div className="info-card">
@@ -96,23 +94,7 @@ function Contact() {
             </div>
 
             <div className="social-icons">
-              <a
-                href="https://github.com/vigneshsekar2003s"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-              >
-                <FaGithub aria-hidden="true" />
-              </a>
-
-              <a
-                href="https://www.linkedin.com/in/vignesh-sekar-s"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-              >
-                <FaLinkedin aria-hidden="true" />
-              </a>
+             
             </div>
           </motion.div>
 

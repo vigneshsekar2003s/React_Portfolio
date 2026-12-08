@@ -1,27 +1,42 @@
+
+/* =========================================
+   HERO SECTION - DESKTOP
+========================================= */
+
 .hero {
-  min-height: 100vh;
-  padding: 100px 8%;
+  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 50px;
+
+  width: 100%;
+  min-height: 100vh;
+  padding: 110px 8% 80px;
+
+  overflow: hidden;
   background: var(--section-bg);
   color: var(--text);
-  position: relative;
-  overflow: hidden;
+  box-sizing: border-box;
 }
 
 .hero-left {
   flex: 1;
+  min-width: 0;
+  max-width: 650px;
+  z-index: 1;
 }
 
 .hero-left p {
-  font-size: 20px;
+  font-size: 18px;
   color: var(--text-secondary);
 }
 
 .hero-left h1 {
-  font-size: 65px;
   margin: 20px 0;
+  font-size: clamp(40px, 5vw, 65px);
+  line-height: 1.15;
+  overflow-wrap: break-word;
 }
 
 .hero-left h1 span {
@@ -29,81 +44,151 @@
 }
 
 .hero-left h2 {
-  color: var(--accent);
   min-height: 45px;
+  color: var(--accent);
+  font-size: clamp(21px, 2.5vw, 28px);
 }
 
 .description {
   max-width: 550px;
-  line-height: 1.8;
-  color: var(--text-secondary);
   margin: 25px 0;
+
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1.8;
 }
+
+/* =========================================
+   HERO BUTTONS
+========================================= */
 
 .hero-buttons {
   display: flex;
-  gap: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.hero-buttons a,
+.hire-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 46px;
+  padding: 12px 24px;
+
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease;
 }
 
 .hero-buttons a {
-  text-decoration: none;
   background: var(--accent);
   color: var(--bg);
-  padding: 14px 25px;
-  border-radius: 30px;
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  font-weight: 600;
-
-    transition:
-    transform .3s ease,
-    box-shadow .3s ease,
-    background .3s ease,
-    color .3s ease;
 }
 
 .hero-buttons a:hover {
-  transform: translateY(-5px);
+  transform: translateY(-4px);
   box-shadow: 0 0 20px var(--shadow);
 }
 
+.hire-btn {
+  background: transparent;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  cursor: pointer;
+}
+
+.hire-btn:hover {
+  background: var(--accent);
+  color: var(--bg);
+  transform: translateY(-4px);
+  box-shadow: 0 0 20px var(--shadow);
+}
+
+/* =========================================
+   HERO TAG
+========================================= */
+
+.hero-tag {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 8px 18px;
+
+  border: 1px solid var(--accent);
+  border-radius: 30px;
+
+  background: var(--card-bg);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* =========================================
+   PROFILE IMAGE
+========================================= */
+
 .hero-right {
   flex: 1;
+  min-width: 0;
+
   display: flex;
   justify-content: center;
+  align-items: center;
+
+  z-index: 1;
 }
 
 .image-circle {
-  width: 420px;
-  height: 420px;
-  border-radius: 50%;
-  border: 5px solid var(--accent);
+  width: clamp(280px, 32vw, 420px);
+  aspect-ratio: 1 / 1;
+
   overflow: hidden;
+  border: 5px solid var(--accent);
+  border-radius: 50%;
+
   animation: glow 2.5s infinite alternate;
 }
 
 .image-circle img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
+/* =========================================
+   IMAGE GLOW
+========================================= */
+
 @keyframes glow {
-from {
-  box-shadow: 0 0 20px var(--accent);
+  from {
+    box-shadow: 0 0 20px var(--accent);
+  }
+
+  to {
+    box-shadow: 0 0 50px var(--accent);
+  }
 }
 
-to {
-  box-shadow: 0 0 60px var(--accent);
-}
-}
+/* =========================================
+   FLOATING ICONS
+========================================= */
 
 .floating-icons svg {
   position: absolute;
   font-size: 50px;
   opacity: 0.2;
   animation: float 5s infinite ease-in-out;
+  pointer-events: none;
 }
 
 .react {
@@ -117,8 +202,8 @@ to {
 }
 
 .css {
-  right: 12%;
   top: 18%;
+  right: 12%;
 }
 
 .js {
@@ -127,117 +212,194 @@ to {
 }
 
 @keyframes float {
-  0% {
+  0%, 100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-25px);
   }
-  100% {
-    transform: translateY(0);
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .hero {
+    gap: 30px;
+    padding: 100px 5% 65px;
+  }
+
+  .hero-left h1 {
+    font-size: clamp(38px, 5.5vw, 50px);
+  }
+
+  .image-circle {
+    width: clamp(240px, 35vw, 320px);
   }
 }
+
+/* =========================================
+   MOBILE
+========================================= */
 
 @media (max-width: 768px) {
   .hero {
     flex-direction: column-reverse;
+    justify-content: center;
     text-align: center;
-    padding: 90px 24px 60px;
-    gap: 30px;
+
+    min-height: auto;
+    gap: 25px;
+
+    padding: 100px 20px 60px;
   }
 
-   .hero-left {
+  .hero-left {
     width: 100%;
-    align-items: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .hero-left > p {
+    font-size: 15px;
   }
 
   .hero-left h1 {
-    font-size: 42px;
+    margin: 14px 0;
+    font-size: clamp(34px, 8vw, 44px);
     line-height: 1.2;
   }
 
   .hero-left h2 {
-    font-size: 24px;
-    min-height:40px;
+    min-height: 38px;
+    font-size: clamp(19px, 5vw, 24px);
   }
 
-    .description {
-    max-width: 100%;
+  .description {
     width: 100%;
-    margin: 20px auto;
-    padding: 0 6px;
-    font-size: 16px;
+    max-width: 520px;
+    margin: 18px auto;
+    padding: 0 5px;
+
+    font-size: 14px;
     line-height: 1.7;
     text-align: center;
-    word-break: normal;
     overflow-wrap: break-word;
   }
 
+  .hero-right {
+    width: 100%;
+  }
 
   .image-circle {
-      width: clamp(200px, 60vw, 230px);
-      height: clamp(200px, 60vw, 230px);
+    width: clamp(190px, 55vw, 240px);
   }
 
   .hero-buttons {
     justify-content: center;
-    flex-wrap: wrap;
-    gap: 15px;
+    gap: 12px;
   }
 
-  .floating-icons{
-    display:none;
+  .floating-icons {
+    display: none;
+  }
 }
 
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .hero {
+    padding: 85px 16px 50px;
+    gap: 20px;
+  }
+
+  .hero-tag {
+    padding: 7px 13px;
+    margin-bottom: 12px;
+    font-size: 12px;
+  }
+
+  .hero-left h1 {
+    font-size: clamp(30px, 8vw, 36px);
+    margin: 12px 0;
+  }
+
+  .hero-left h2 {
+    font-size: 19px;
+    min-height: 35px;
+  }
+
+  .description {
+    max-width: 100%;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .image-circle {
+    width: 190px;
+    border-width: 4px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 12px;
+  }
+
+  .hero-buttons a,
+  .hire-btn {
+    width: min(220px, 100%);
+    min-height: 43px;
+    padding: 11px 16px;
+    box-sizing: border-box;
+    font-size: 13px;
+  }
 }
 
-.hero-tag {
-  display: inline-block;
-  padding: 8px 18px;
-  margin-bottom: 20px;
-  border-radius: 30px;
-  background: var(--card-bg);
-  color: var(--accent);
-  font-weight: 600;
-  border: 1px solid var(--accent);
+/* =========================================
+   EXTRA SMALL MOBILE
+========================================= */
+
+@media (max-width: 350px) {
+  .hero {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .image-circle {
+    width: 165px;
+  }
+
+  .hero-left h1 {
+    font-size: 29px;
+  }
+
+  .hero-left h2 {
+    font-size: 17px;
+  }
+
+  .description {
+    font-size: 12px;
+  }
 }
 
-.hire-btn {
-  text-decoration: none;
-  background: transparent;
-  color: var(--accent);
-  border: 2px solid var(--accent);
-  padding: 14px 25px;
-  border-radius: 30px;
-  cursor: pointer;
-  font-weight: 600;
-  
-  transition:
-  transform .3s ease,
-  box-shadow .3s ease,
-  background .3s ease,
-  color .3s ease;
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .image-circle,
+  .floating-icons svg {
+    animation: none;
+  }
+
+  .hero-buttons a,
+  .hire-btn {
+    transition: none;
+  }
 }
-
-.hire-btn:hover {
-  background: var(--accent);
-  color: var(--bg);
-  transform: translateY(-5px);
-  box-shadow: 0 0 20px var(--shadow);
-}
-
-@media (max-width:480px){
-
-.hero-buttons{
-    flex-direction:column;
-    align-items:center;
-}
-
-.hero-buttons a,
-.hire-btn{
-    width:220px;
-    justify-content:center;
-}
-
-}
-

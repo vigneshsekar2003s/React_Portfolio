@@ -120,7 +120,7 @@ function Hero() {
             className="hire-btn"
             aria-label="Hire Vignesh Sekar"
           >
-            💼 Hire Me
+            💼 Hire
           </a>
 
           <a
