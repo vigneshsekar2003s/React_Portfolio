@@ -85,7 +85,7 @@ function Contact() {
 
             <div className="info-card">
               <FaLinkedin aria-hidden="true" />
-              <span>LinkedIn</span>
+              <span>linkedin.com/in/vignesh-sekar-s</span>
             </div>
 
             <div className="info-card">
