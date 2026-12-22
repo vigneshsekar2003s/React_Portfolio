@@ -1,4 +1,8 @@
 
+/* =========================================
+   NAVBAR BASE
+========================================= */
+
 .navbar {
   position: fixed;
   top: 0;
@@ -8,27 +12,30 @@
   justify-content: space-between;
   align-items: center;
   padding: 18px 8%;
+  box-sizing: border-box;
   background: var(--navbar);
   backdrop-filter: blur(12px);
   color: var(--text);
   z-index: 1000;
-  transition:
-    background 0.3s ease,
-    padding 0.3s ease,
-    color 0.3s ease;
+  transition: background 0.3s ease, padding 0.3s ease;
 }
 
 .logo {
+  margin: 0;
   font-size: 30px;
   font-weight: bold;
   color: var(--accent);
   cursor: pointer;
+  white-space: nowrap;
 }
 
-/* Navigation */
+/* =========================================
+   DESKTOP NAVIGATION
+========================================= */
 
 .nav-links {
   display: flex;
+  align-items: center;
   gap: 35px;
   list-style: none;
   margin: 0;
@@ -40,37 +47,30 @@
   list-style: none;
 }
 
-/* Navigation links */
-
 .nav-links li a {
   display: inline-block;
   color: var(--text);
   cursor: pointer;
   font-weight: 500;
   text-decoration: none;
-  border: none;
   position: relative;
   transition: color 0.3s ease;
 }
 
-/* Hover */
-
-.nav-links li a:hover {
-  color: var(--accent);
-}
-
-/* Active link */
-
+.nav-links li a:hover,
 .nav-links li a.active {
   color: var(--accent);
 }
 
-/* Theme Toggle */
+/* =========================================
+   THEME BUTTON
+========================================= */
 
 .theme-btn {
   width: 45px;
   height: 45px;
   margin-left: 20px;
+  flex-shrink: 0;
   border: 1px solid var(--border);
   outline: none;
   border-radius: 50%;
@@ -81,12 +81,8 @@
   justify-content: center;
   align-items: center;
   font-size: 18px;
-  transition:
-    transform 0.3s ease,
-    background 0.3s ease,
-    color 0.3s ease,
-    box-shadow 0.3s ease,
-    border-color 0.3s ease;
+  transition: transform 0.3s ease, background 0.3s ease,
+    color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .theme-btn:hover {
@@ -96,63 +92,282 @@
   box-shadow: 0 0 15px var(--shadow);
 }
 
-/* Mobile Menu */
+/* =========================================
+   MOBILE MENU ICON
+========================================= */
 
 .menu-icon {
   display: none;
-  font-size: 28px;
-  background: transparent;
-  border: none;
-  outline: none;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+
+  align-items: center;
+  justify-content: center;
+
+  font-size: 22px;
   color: var(--text);
+
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+
   cursor: pointer;
-  transition: color 0.3s ease;
+  outline: none;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
 }
 
 .menu-icon:hover {
   color: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-2px);
 }
 
-/* Responsive */
+/* Mobile drawer hidden by default */
+.mobile-menu-panel {
+  display: none;
+}
+
+/* =========================================
+   TABLET AND MOBILE
+========================================= */
 
 @media (max-width: 900px) {
+
   .navbar {
     padding: 16px 6%;
   }
 
-  .nav-links {
-    position: absolute;
-    top: 75px;
-    left: 0;
-    transform: translateX(-100%);
-    width: 100%;
-    background: var(--section-bg);
-    flex-direction: column;
-    text-align: center;
-    padding: 30px 0;
-    gap: 25px;
-    border-top: 1px solid var(--border);
-    transition: transform 0.4s ease;
-    overflow-x: hidden;
+  /* Hide desktop links */
+  .navbar > .nav-links {
+    display: none;
   }
 
-  .nav-links.active {
-    transform: translateX(0);
-  }
-
-  .nav-links li a {
-    padding: 8px 0;
-  }
-
-  .menu-icon {
-    display: block;
-  }
-
-  .theme-btn {
-    margin-right: 15px;
+  /* Hide desktop theme toggle */
+  .navbar > .theme-btn {
+    display: none;
   }
 
   .logo {
     font-size: 26px;
   }
+
+  .menu-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1002;
+  }
+
+  /* =====================================
+     FULL SCREEN MOBILE DRAWER
+  ===================================== */
+
+  .mobile-menu-panel {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: 0;
+    z-index: 1001;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    padding: 20px 22px 28px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 20px 18px;
+    background: var(--section-bg);
+    color: var(--text);
+  }
+
+  /* Drawer header */
+  .mobile-menu-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .mobile-menu-header h2 {
+    margin: 0;
+    color: var(--accent);
+    font-size: clamp(21px, 6vw, 29px);
+    font-weight: 800;
+  }
+
+  .mobile-menu-actions {
+    display: flex;
+    justify-content:flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-left:auto;
+  }
+
+  .mobile-menu-actions .theme-btn,
+  .mobile-close-btn {
+    width: 46px;
+    height: 46px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--card-bg);
+    color: var(--accent);
+    font-size: 19px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .mobile-close-btn {
+    color: var(--text);
+  }
+
+  /* Numbered links */
+  .mobile-nav-links {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 20px 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .mobile-nav-links li {
+    width: 100%;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mobile-nav-links a {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-height: 70px;
+    padding: 13px 6px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: clamp(19px, 5vw, 25px);
+    font-weight: 800;
+    text-transform: uppercase;
+    transition: color 0.25s ease, padding-left 0.25s ease;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .nav-number {
+    min-width: 25px;
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .mobile-nav-links a:hover,
+  .mobile-nav-links a:hover .nav-label {
+    color: var(--accent);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .mobile-nav-links a:hover {
+    padding-left: 12px;
+  }
+
+  /* Let's Talk */
+  .mobile-contact-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 48px;
+    margin-top: auto;
+    padding: 12px 16px;
+    box-sizing: border-box;
+    border-radius: 14px;
+    background: var(--accent);
+    color: #06111f;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 600;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+  .navbar {
+    padding: 14px 5%;
+  }
+
+  .logo {
+    font-size: 23px;
+  }
+
+  .mobile-menu-panel {
+    padding: 16px 14px;
+  }
+
+  .mobile-menu-header h2 {
+    font-size: 21px;
+  }
+
+  .mobile-nav-links a {
+    min-height: 64px;
+    font-size: 19px;
+    padding: 11px 5px;
+    gap: 14px;
+  }
+
+  .mobile-menu-actions .theme-btn,
+  .mobile-close-btn {
+    width: 42px;
+    height: 42px;
+  }
+
+    .nav-number {
+    font-size: 13px;
+  }
+
+  .nav-label {
+    font-size: 15px;
+  }
+
+  .mobile-contact-btn {
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar,
+  .theme-btn,
+  .mobile-nav-links a,
+  .mobile-contact-btn {
+    transition: none;
+  }
+}
+
+/* Hide the external menu toggle when the mobile drawer is open */
+.navbar.menu-open > .menu-icon {
+  display: none;
 }
