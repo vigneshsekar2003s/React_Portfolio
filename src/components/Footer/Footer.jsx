@@ -1,5 +1,7 @@
+
 import { memo } from "react";
 import "./Footer.css";
+
 import {
   FaGithub,
   FaLinkedin,
@@ -55,36 +57,40 @@ function Footer() {
             <FaLinkedin aria-hidden="true" />
           </a>
 
-            <a
-              href="mailto:vigneshsekar2003s@gmail.com"
-              aria-label="Email"
-            >
-              <FaEnvelope aria-hidden="true" />
-            </a>
+          <a
+            href="mailto:vigneshsekar2003s@gmail.com"
+            aria-label="Email"
+          >
+            <FaEnvelope aria-hidden="true" />
+          </a>
 
-            <a
-              href="https://vignesh-sekar-profile.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Portfolio"
-            >
-              <FaGlobe aria-hidden="true" />
-            </a>
-
+          <a
+            href="https://vignesh-sekar.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Portfolio"
+          >
+            <FaGlobe aria-hidden="true" />
+          </a>
         </div>
 
-        <button
-          className="top-btn"
-          onClick={scrollToTop}
-          type="button"
-          aria-label="Scroll to top"
-        >
-          <FaArrowUp aria-hidden="true" />
-        </button>
+        {/* COPYRIGHT + SCROLL TO TOP */}
+        <div className="footer-bottom">
 
-        <p className="copyright">
-          © {new Date().getFullYear()} Vignesh Sekar. All Rights Reserved.
-        </p>
+          <p className="copyright">
+            © {new Date().getFullYear()} Vignesh Sekar. All Rights Reserved.
+          </p>
+
+          <button
+            className="top-btn"
+            onClick={scrollToTop}
+            type="button"
+            aria-label="Scroll to top"
+          >
+            <FaArrowUp aria-hidden="true" />
+          </button>
+
+        </div>
 
       </div>
     </footer>

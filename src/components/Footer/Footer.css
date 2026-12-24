@@ -11,6 +11,7 @@
   color: var(--text);
   text-align: center;
   overflow: hidden;
+  position: relative;
 
   transition:
     background 0.3s ease,
@@ -21,6 +22,8 @@
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
+  position: relative;
+  padding-bottom: 65px;
 }
 
 .footer-container h2 {
@@ -33,6 +36,16 @@
   color: var(--text-secondary);
   font-size: 15px;
   line-height: 1.7;
+}
+
+.footer-bottom {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-top: 30px;
+  min-height: 48px;
 }
 
 /* =========================================
@@ -116,18 +129,25 @@
   justify-content: center;
   align-items: center;
 
-  width: 55px;
-  height: 55px;
-  margin: 20px auto;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  position: absolute;
+  bottom: 20px;
 
+  width: 48px;
+  height: 48px;
+  margin: 0;
+ 
   border: none;
-  border-radius: 50%;
+  border-radius: 14px;
 
   background: var(--accent);
   color: var(--bg);
 
-  font-size: 22px;
+  font-size: 20px;
   cursor: pointer;
+  z-index: 5;
 
   transition:
     transform 0.3s ease,
@@ -151,6 +171,8 @@
   font-size: 14px;
   line-height: 1.6;
   overflow-wrap: break-word;
+  text-align: center;
+  margin: 0;
 }
 
 /* =========================================
@@ -226,17 +248,27 @@
     font-size: 18px;
   }
 
+   .footer-bottom {
+    min-height: 44px;
+    margin-top: 25px;
+  }
+
   .top-btn {
     width: 44px;
     height: 44px;
     font-size: 18px;
-    margin: 18px auto;
+    right: 0;
+    bottom: 16px;
+    margin: 0;
+    font-size: 18px;
+    border-radius: 14px;
   }
 
   .copyright {
     margin-top: 22px;
-    font-size: 12px;
+    font-size: 11px;
     line-height: 1.6;
+    padding: 0 48px 0 0;
   }
 }
 

@@ -108,21 +108,20 @@ function Hero() {
 
           <a
             href="/Vignesh_Technical_Resume.pdf"
-            download="Vignesh_Technical_Resume.pdf"
-            aria-label="Download Vignesh Sekar Resume"
-          >
+            download
+            >
             <FaDownload aria-hidden="true" />
             Resume
           </a>
 
           <a
             href="#contact"
-            className="hire-btn"
-            aria-label="Hire Vignesh Sekar"
-          >
+            className="hire-btn">
             💼 Hire
           </a>
+        </div>
 
+        <div className="hero-socials">
           <a
             href="https://github.com/vigneshsekar2003s"
             target="_blank"
@@ -130,17 +129,20 @@ function Hero() {
             aria-label="Vignesh Sekar on GitHub"
           >
             <FaGithub aria-hidden="true" />
+            <span>GitHub</span>
           </a>
+
+           <span className="social-divider"></span>
 
           <a
             href="https://www.linkedin.com/in/vignesh-sekar-s"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Vignesh Sekar on LinkedIn"
+            aria-label="LinkedIn"
           >
             <FaLinkedin aria-hidden="true" />
-          </a>
-
+            <span>LinkedIn</span>
+        </a>
         </div>
       </motion.div>
 
@@ -158,7 +160,6 @@ function Hero() {
           />
         </div>
       </div>
-
     </section>
   );
 }

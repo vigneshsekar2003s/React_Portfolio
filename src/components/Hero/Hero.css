@@ -1,6 +1,6 @@
 
 /* =========================================
-   HERO SECTION - DESKTOP
+   HERO SECTION
 ========================================= */
 
 .hero {
@@ -14,10 +14,11 @@
   min-height: 100vh;
   padding: 110px 8% 80px;
 
+  box-sizing: border-box;
   overflow: hidden;
+
   background: var(--section-bg);
   color: var(--text);
-  box-sizing: border-box;
 }
 
 .hero-left {
@@ -25,11 +26,6 @@
   min-width: 0;
   max-width: 650px;
   z-index: 1;
-}
-
-.hero-left p {
-  font-size: 18px;
-  color: var(--text-secondary);
 }
 
 .hero-left h1 {
@@ -52,67 +48,9 @@
 .description {
   max-width: 550px;
   margin: 25px 0;
-
   color: var(--text-secondary);
   font-size: 16px;
   line-height: 1.8;
-}
-
-/* =========================================
-   HERO BUTTONS
-========================================= */
-
-.hero-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px;
-}
-
-.hero-buttons a,
-.hire-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-
-  min-height: 46px;
-  padding: 12px 24px;
-
-  border-radius: 30px;
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease,
-    background 0.3s ease,
-    color 0.3s ease;
-}
-
-.hero-buttons a {
-  background: var(--accent);
-  color: var(--bg);
-}
-
-.hero-buttons a:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 0 20px var(--shadow);
-}
-
-.hire-btn {
-  background: transparent;
-  color: var(--accent);
-  border: 2px solid var(--accent);
-  cursor: pointer;
-}
-
-.hire-btn:hover {
-  background: var(--accent);
-  color: var(--bg);
-  transform: translateY(-4px);
-  box-shadow: 0 0 20px var(--shadow);
 }
 
 /* =========================================
@@ -133,6 +71,122 @@
 }
 
 /* =========================================
+   PRIMARY BUTTONS
+========================================= */
+
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.hero-buttons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 48px;
+  padding: 12px 26px;
+  box-sizing: border-box;
+
+  border: 1px solid var(--accent);
+  border-radius: 30px;
+
+  background: var(--accent);
+  color: var(--bg);
+
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition: transform 0.3s ease,
+              box-shadow 0.3s ease,
+              background 0.3s ease,
+              color 0.3s ease;
+}
+
+.hero-buttons a:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 20px var(--shadow);
+}
+
+.hero-buttons .hire-btn {
+  background: transparent;
+  color: var(--accent);
+}
+
+.hero-buttons .hire-btn:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* =========================================
+   SOCIAL LINKS - GLASS PANEL
+========================================= */
+
+.hero-socials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 24px;
+  padding: 14px 24px;
+  box-sizing: border-box;
+
+  background: rgba(30, 41, 59, 0.65);
+  border: 1px solid rgba(34, 211, 238, 0.2);
+  border-radius: 14px;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.hero-socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  flex-shrink: 0;
+  padding: 5px;
+  border: none;
+  border-radius: 8px;
+
+  background: transparent;
+  color: var(--text);
+
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition: color 0.3s ease,
+              transform 0.3s ease;
+}
+
+.hero-socials a svg {
+  color: var(--accent);
+  font-size: 20px;
+}
+
+.hero-socials a:hover {
+  color: var(--accent);
+  transform: translateY(-3px);
+}
+
+.social-divider {
+  width: 1px;
+  height: 25px;
+  flex-shrink: 0;
+  background: rgba(148, 163, 184, 0.35);
+}
+
+/* =========================================
    PROFILE IMAGE
 ========================================= */
 
@@ -148,7 +202,7 @@
 }
 
 .image-circle {
-  width: clamp(280px, 32vw, 420px);
+  width: clamp(300px, 32vw, 420px);
   aspect-ratio: 1 / 1;
 
   overflow: hidden;
@@ -191,34 +245,14 @@
   pointer-events: none;
 }
 
-.react {
-  top: 15%;
-  left: 10%;
-}
-
-.html {
-  top: 70%;
-  left: 8%;
-}
-
-.css {
-  top: 18%;
-  right: 12%;
-}
-
-.js {
-  right: 8%;
-  bottom: 15%;
-}
+.react { top: 15%; left: 10%; }
+.html { top: 70%; left: 8%; }
+.css { top: 18%; right: 12%; }
+.js { right: 8%; bottom: 15%; }
 
 @keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-25px);
-  }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-25px); }
 }
 
 /* =========================================
@@ -236,7 +270,7 @@
   }
 
   .image-circle {
-    width: clamp(240px, 35vw, 320px);
+    width: clamp(260px, 35vw, 340px);
   }
 }
 
@@ -252,7 +286,6 @@
 
     min-height: auto;
     gap: 25px;
-
     padding: 100px 20px 60px;
   }
 
@@ -260,10 +293,6 @@
     width: 100%;
     max-width: 600px;
     margin: 0 auto;
-  }
-
-  .hero-left > p {
-    font-size: 15px;
   }
 
   .hero-left h1 {
@@ -286,7 +315,6 @@
     font-size: 14px;
     line-height: 1.7;
     text-align: center;
-    overflow-wrap: break-word;
   }
 
   .hero-right {
@@ -294,12 +322,15 @@
   }
 
   .image-circle {
-    width: clamp(190px, 55vw, 240px);
+    width: clamp(240px, 65vw, 300px);
   }
 
   .hero-buttons {
     justify-content: center;
-    gap: 12px;
+  }
+
+  .hero-socials {
+    margin: 22px auto 0;
   }
 
   .floating-icons {
@@ -340,24 +371,42 @@
   }
 
   .image-circle {
-    width: 190px;
-    border-width: 4px;
+    width: clamp(220px, 72vw, 260px);
   }
 
   .hero-buttons {
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
+    width: 100%;
+    max-width: 340px;
+    margin: 24px auto 0;
   }
 
-  .hero-buttons a,
-  .hire-btn {
-    width: min(220px, 100%);
-    min-height: 43px;
-    padding: 11px 16px;
-    box-sizing: border-box;
+  .hero-buttons a {
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 8px;
     font-size: 13px;
+  }
+
+  .hero-socials {
+    display: flex;
+    width: 100%;
+    max-width: 290px;
+    margin: 20px auto 0;
+    padding: 13px 12px;
+    gap: 18px;
+    box-sizing: border-box;
+  }
+
+  .hero-socials a {
+    font-size: 13px;
+    gap: 7px;
+  }
+
+  .hero-socials a svg {
+    font-size: 19px;
   }
 }
 
@@ -372,7 +421,7 @@
   }
 
   .image-circle {
-    width: 165px;
+    width: 200px;
   }
 
   .hero-left h1 {
@@ -385,6 +434,16 @@
 
   .description {
     font-size: 12px;
+  }
+
+  .hero-buttons {
+    gap: 9px;
+  }
+
+  .hero-socials {
+    max-width: 270px;
+    gap: 12px;
+    padding: 12px 8px;
   }
 }
 
@@ -399,7 +458,7 @@
   }
 
   .hero-buttons a,
-  .hire-btn {
+  .hero-socials a {
     transition: none;
   }
 }
