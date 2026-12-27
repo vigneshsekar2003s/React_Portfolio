@@ -50,9 +50,9 @@
 }
 
 .counter-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-5px);
   border-color: var(--accent);
-  box-shadow: 0 0 20px var(--shadow);
+  box-shadow: 0 6px 18px rgba(34, 211, 238, 0.12);
 }
 
 /* =========================================
@@ -62,10 +62,31 @@
 .counter-card h2 {
   margin: 0 0 10px;
 
-  color: var(--accent);
   font-size: clamp(32px, 4vw, 52px);
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.2;
+
+  transition: color 0.3s ease;
+}
+
+/* Projects - Cyan */
+.counter-cyan .counter-number {
+  color: #22d3ee;
+}
+
+/* Certificates - Violet */
+.counter-violet .counter-number {
+  color: #a78bfa;
+}
+
+/* Technologies - Emerald */
+.counter-green .counter-number {
+  color: #34d399;
+}
+
+/* Internships - Amber */
+.counter-amber .counter-number {
+  color: #fbbf24;
 }
 
 /* =========================================
@@ -165,7 +186,8 @@
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .counter-card {
+  .counter-card,
+  .counter-card h2 {
     transition: none;
   }
 

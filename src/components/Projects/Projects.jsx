@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 
 import SchedulingApp from "../../assets/projects/ST_Scheduling.webp";
 import CRM from "../../assets/projects/CRM_Project.webp";
@@ -143,7 +144,7 @@ function ProjectCard({ project, index }) {
           className="cube-project-github"
           aria-label={`View ${project.title} source code on GitHub`}
         >
-          View Source <span aria-hidden="true">↗</span>
+          View Source
         </a>
       </div>
     </article>
@@ -160,7 +161,7 @@ export default function Projects() {
 
   const totalProjects = projects.length;
   const rotationAngle = 360 / totalProjects;
-
+  const reduceMotion = useReducedMotion();
   /* NEXT */
 
   const nextProject = () => {
@@ -185,7 +186,7 @@ export default function Projects() {
   /* AUTOMATIC ROTATION */
 
   useEffect(() => {
-    if (isPaused) return;
+    if (isPaused || reduceMotion) return;
 
     const interval = setInterval(() => {
       setActiveIndex(
@@ -194,21 +195,24 @@ export default function Projects() {
     }, 4500);
 
     return () => clearInterval(interval);
-  }, [isPaused, totalProjects]);
+  }, [isPaused, reduceMotion, totalProjects]);
 
   /* ROTATE THE CAROUSEL */
 
   const carouselRotation = -activeIndex * rotationAngle;
 
   return (
-    <section className="projects" id="projects">
+    <section className="projects" 
+    id="projects" 
+    aria-labelledby="projects-heading"
+    >
       <div className="projects-container">
 
         {/* HEADING */}
 
         <div className="projects-heading">
          
-          <h2>
+          <h2 id="projects-heading">
             <span>Featured</span> Projects
           </h2>
 
@@ -223,17 +227,25 @@ export default function Projects() {
         <div
           className="three-cube-stage"
           tabIndex={0}
-          aria-label="Interactive five-project 3D carousel"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Featured projects"
           onPointerEnter={() => setIsPaused(true)}
           onPointerLeave={() => setIsPaused(false)}
           onFocusCapture={() => setIsPaused(true)}
           onBlurCapture={(event) => {
-            if (
-              !event.currentTarget.contains(event.relatedTarget)
+            if (!event.currentTarget.contains(event.relatedTarget)
             ) {
               setIsPaused(false);
             }
           }}
+          onKeyDown={(event) => {
+        if (event.key === "ArrowRight") {
+          nextProject();
+        } else if (event.key === "ArrowLeft") {
+          previousProject();
+        }
+        }}
         >
           <div className="carousel-scene">
             <div

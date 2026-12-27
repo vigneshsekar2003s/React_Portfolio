@@ -10,12 +10,11 @@ import {
 } from "react-icons/fa";
 
 const roles = [
+  "AI Developer",
   "Full Stack Developer",
-  "Web Developer",
   "React Developer",
+  "Web Application Developer",
   "AI & ML Enthusiast",
-  "UI Designer",
-  "Problem Solver",
 ];
 
 function Hero() {
@@ -36,9 +35,9 @@ function Hero() {
 
         typed = new Typed(typedRef.current, {
           strings: roles,
-          typeSpeed: 70,
-          backSpeed: 40,
-          backDelay: 1500,
+          typeSpeed: 60,
+          backSpeed: 35,
+          backDelay: 1600,
           loop: true,
           showCursor: true,
           cursorChar: "|",
@@ -48,13 +47,15 @@ function Hero() {
       }
     }
 
-    // Load Typed.js when the browser is idle
-    if ("requestIdleCallback" in window) {
+    const supportsIdleCallback =
+    typeof window.requestIdleCallback === "function";
+
+    if (supportsIdleCallback) {
       idleId = window.requestIdleCallback(initTyped, {
         timeout: 2000,
       });
     } else {
-      timeoutId = window.setTimeout(initTyped, 1200);
+      timeoutId = window.setTimeout(initTyped, 1000);
     }
 
     return () => {
@@ -132,7 +133,7 @@ function Hero() {
             <span>GitHub</span>
           </a>
 
-           <span className="social-divider"></span>
+           <span className="social-divider" aria-hidden="true"></span>
 
           <a
             href="https://www.linkedin.com/in/vignesh-sekar-s"

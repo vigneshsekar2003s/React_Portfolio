@@ -6,7 +6,7 @@
 .three-cube-stage {
   --card-width: 290px;
   --card-height: 360px;
-  --carousel-radius: calc(var(--card-width) * 0.740);
+  --carousel-radius: calc(var(--card-width) * 0.745);
 
   position: relative;
   width: 100%;
@@ -336,7 +336,7 @@
   .three-cube-stage {
     --card-width: 250px;
     --card-height: 330px;
-    --carousel-radius: calc(var(--card-width) * 0.740);
+    --carousel-radius: calc(var(--card-width) * 0.745);
 
     height: 420px;
     perspective: 1150px;
@@ -382,7 +382,7 @@
 
 
 /* =========================================
-   MOBILE - FINAL RESPONSIVE VERSION
+   MOBILE - VERSION
 ========================================= */
 
 @media (max-width: 480px) {
@@ -416,7 +416,7 @@
   .projects-heading p {
     max-width: 285px;
     margin: 0 auto;
-    font-size: 11px;
+    font-size: 15px;
     line-height: 1.5;
     text-align: center;
   }
@@ -426,7 +426,7 @@
   .three-cube-stage {
     --card-width: 195px;
     --card-height: 280px;
-    --carousel-radius: calc(var(--card-width) * 0.740);
+    --carousel-radius: calc(var(--card-width) * 0.730);
 
     position: relative;
     width: 100%;
@@ -610,7 +610,7 @@
   .three-cube-stage {
     --card-width: 180px;
     --card-height: 265px;
-    --carousel-radius: calc(var(--card-width) * 0.740);
+    --carousel-radius: calc(var(--card-width) * 0.745);
 
     height: 305px;
     perspective: 780px;

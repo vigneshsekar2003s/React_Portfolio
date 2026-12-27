@@ -1,7 +1,13 @@
+
 import "./Counter.css";
 import { useEffect, useRef, useState, memo } from "react";
 
-const CounterItem = memo(function CounterItem({ end, suffix, title }) {
+const CounterItem = memo(function CounterItem({
+  end,
+  suffix,
+  title,
+  colorClass,
+}) {
   const [count, setCount] = useState(0);
 
   const ref = useRef(null);
@@ -47,8 +53,8 @@ const CounterItem = memo(function CounterItem({ end, suffix, title }) {
   }, [end]);
 
   return (
-    <div ref={ref} className="counter-card">
-      <h2>
+    <div ref={ref} className={`counter-card ${colorClass}`}>
+      <h2 className="counter-number">
         {count}
         {suffix}
       </h2>
@@ -64,21 +70,25 @@ function Counter() {
       end: 10,
       suffix: "+",
       title: "Projects",
+      colorClass: "counter-cyan",
     },
     {
       end: 8,
       suffix: "+",
       title: "Certificates",
+      colorClass: "counter-violet",
     },
     {
       end: 16,
       suffix: "+",
       title: "Technologies",
+      colorClass: "counter-green",
     },
     {
       end: 2,
       suffix: "",
       title: "Internships",
+      colorClass: "counter-amber",
     },
   ];
 
@@ -91,6 +101,7 @@ function Counter() {
             end={item.end}
             suffix={item.suffix}
             title={item.title}
+            colorClass={item.colorClass}
           />
         ))}
       </div>

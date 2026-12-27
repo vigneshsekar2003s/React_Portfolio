@@ -9,7 +9,9 @@
   box-sizing: border-box;
   background: var(--section-bg);
   color: var(--text);
-  transition: background 0.3s ease, color 0.3s ease;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
 }
 
 .skills-container {
@@ -99,20 +101,27 @@
     background 0.3s ease,
     color 0.3s ease,
     border-color 0.25s ease,
-    box-shadow 0.25s ease,
-    transform 0.25s ease;
+    box-shadow 0.25s ease;
 }
+
+/* Card Hover */
 
 .skill-item:hover {
   border-color: var(--accent);
-  box-shadow: 0 0 18px var(--shadow);
-  transform: translateY(-3px);
+  box-shadow: 0 4px 14px rgba(34, 211, 238, 0.12);
 }
+
+/* =========================================
+   DEFAULT SKILL ICON
+========================================= */
 
 .skill-icon {
   flex-shrink: 0;
   color: var(--accent);
   font-size: 32px;
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
 }
 
 .skill-item span {
@@ -121,6 +130,74 @@
   font-weight: 500;
   line-height: 1.4;
   overflow-wrap: anywhere;
+}
+
+/* =========================================
+   INDIVIDUAL SKILL ICON COLORS
+========================================= */
+
+/* Full-Stack Development */
+
+/* React.js */
+.skill-item.react .skill-icon {
+  color: #61dafb;
+}
+
+/* JavaScript */
+.skill-item.javascript .skill-icon {
+  color: #f7df1e;
+}
+
+/* Node.js */
+.skill-item.node .skill-icon {
+  color: #68a063;
+}
+
+/* Express.js */
+.skill-item.express .skill-icon {
+  color: #aaaaaa;
+}
+
+/* MongoDB */
+.skill-item.mongodb .skill-icon {
+  color: #47a248;
+}
+
+/* Git */
+.skill-item.git .skill-icon {
+  color: #f05032;
+}
+
+/* AI Development & Programming */
+
+/* Java */
+.skill-item.java .skill-icon {
+  color: #ed8b00;
+}
+
+/* Python */
+.skill-item.python .skill-icon {
+  color: #3776ab;
+}
+
+/* RAG & Semantic Search */
+.skill-item.rag .skill-icon {
+  color: #a78bfa;
+}
+
+/* Sentence Transformers */
+.skill-item.transformers .skill-icon {
+  color: #e879f9;
+}
+
+/* FAISS */
+.skill-item.faiss .skill-icon {
+  color: #3b82f6;
+}
+
+/* Streamlit */
+.skill-item.streamlit .skill-icon {
+  color: #ff4b4b;
 }
 
 /* =========================================
@@ -190,7 +267,7 @@
   }
 
   .skill-item span {
-    font-size: 12px;
+    font-size: 13px;
   }
 }
 
@@ -232,11 +309,8 @@
 @media (prefers-reduced-motion: reduce) {
   .skills,
   .skills-group,
-  .skill-item {
+  .skill-item,
+  .skill-icon {
     transition: none;
-  }
-
-  .skill-item:hover {
-    transform: none;
   }
 }

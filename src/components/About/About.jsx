@@ -9,7 +9,7 @@ import {
 } from "react-icons/fa";
 
 const aboutText =
-  "I'm Vignesh Sekar, a Computer Science graduate focused on full-stack development, modern web applications, database-driven solutions, responsive UI/UX design, REST API development, and practical AI/ML learning.";
+  "I'm Vignesh Sekar, a Computer Science Engineering graduate focused on AI development and full-stack engineering. I build responsive web applications, intelligent AI-powered solutions, REST APIs, and database-driven systems using modern technologies.";
 
 function SplitText({ text, className = "", as = "p", id }) {
   const reduceMotion = useReducedMotion();
@@ -36,6 +36,7 @@ function SplitText({ text, className = "", as = "p", id }) {
         <span
           key={`${word}-${index}`}
           className="split-word"
+          aria-hidden="true"
         >
           <motion.span
             style={{ display: "inline-block" }}
@@ -72,13 +73,12 @@ const aboutCards = [
   },
   {
     title: "Skills",
-    description: "Java • JavaScript • C • Python",
+    description: "React • JavaScript • Node.js • Python • AI & RAG",
     icon: FaLaptopCode,
   },
   {
     title: "Goal",
-    description:
-      "Become a Full Stack Developer and build impactful applications.",
+    description:"Building intelligent applications and scalable full-stack solutions.",
     icon: FaBriefcase,
   },
 ];

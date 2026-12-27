@@ -1,17 +1,6 @@
 
 import { useEffect, useState } from "react";
-import {
-  motion,
-  useAnimation,
-  useReducedMotion,
-} from "framer-motion";
-
-import {
-  FaCertificate,
-  FaChevronLeft,
-  FaChevronRight,
-  FaExternalLinkAlt,
-} from "react-icons/fa";
+import { motion, useReducedMotion } from "framer-motion";
 
 import WebDevelopment from "../../assets/certificates/Training_Certificate.webp";
 import SpokenTutorial from "../../assets/certificates/CSS_Certificate.webp";
@@ -53,249 +42,126 @@ const certificates = [
   },
 ];
 
-/* STACK CARD */
+/* =========================================
+   CERTIFICATE CARD
+========================================= */
 
 function CertificateCard({
   certificate,
-  position,
-  onSwipe,
+  index,
   onView,
   reduceMotion,
 }) {
-  const controls = useAnimation();
-  const isTop = position === 0;
-
-  useEffect(() => {
-    controls.set({
-      x: 0,
-      y: position * 13,
-      scale: 1 - position * 0.055,
-      rotate: position === 0 ? 0 : position % 2 ? 3 : -3,
-      opacity: 1,
-    });
-  }, [position, controls]);
-
-  const handleDragEnd = async (_, info) => {
-    const threshold = 100;
-
-    if (
-      info.offset.x > threshold ||
-      info.offset.x < -threshold ||
-      Math.abs(info.velocity.x) > 600
-    ) {
-      const direction =
-        info.offset.x > 0 || info.velocity.x > 0 ? 1 : -1;
-
-      await controls.start({
-        x: direction * 650,
-        rotate: direction * 20,
-        opacity: 0,
-        transition: {
-          duration: reduceMotion ? 0 : 0.25,
-        },
-      });
-
-      onSwipe();
-    } else {
-      controls.start({
-        x: 0,
-        rotate: 0,
-        transition: {
-          type: "spring",
-          stiffness: 350,
-          damping: 25,
-        },
-      });
-    }
-  };
-
   return (
     <motion.article
-      className={`stack-certificate-card ${
-        isTop ? "stack-card-top" : "stack-card-back"
-      }`}
-      style={{
-        zIndex: 10 - position,
-        pointerEvents: isTop ? "auto" : "none",
-      }}
-      animate={
-        isTop
-          ? controls
-          : {
-              x: 0,
-              y: position * 13,
-              scale: 1 - position * 0.055,
-              rotate: position % 2 ? 3 : -3,
-              opacity: 1 - position * 0.12,
-            }
+      className="certificate-card"
+      initial={
+        reduceMotion
+          ? false
+          : { opacity: 0, y: 30 }
       }
-      drag={isTop && !reduceMotion ? "x" : false}
-      dragConstraints={{ left: 0, right: 0 }}
-      dragElastic={0.8}
-      onDragEnd={isTop ? handleDragEnd : undefined}
-      whileDrag={{
-        scale: 1.02,
-        cursor: "grabbing",
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{
+        duration: 0.5,
+        delay: reduceMotion ? 0 : index * 0.12,
       }}
     >
-      <div className="stack-card-topline">
-        <span className="stack-card-number">
-          <FaCertificate />
-          CERTIFICATE {certificate.id}
-        </span>
+      <div className="certificate-image-wrapper">
+        <img
+          src={certificate.image}
+          alt={`${certificate.title} certificate`}
+          className="certificate-image"
+          loading="lazy"
+          draggable="false"
+        />
 
-        <span className="stack-card-category">
+        <span className="certificate-category">
           {certificate.category}
         </span>
       </div>
 
-      <div className="stack-card-image">
-        <img
-          src={certificate.image}
-          alt={`${certificate.title} certificate`}
-          draggable="false"
-        />
-      </div>
+      <div className="certificate-card-content">
+        <div className="certificate-issuer">
+          <span>{certificate.organization}</span>
+        </div>
 
-      <div className="stack-card-content">
         <h3>{certificate.title}</h3>
-
-        <h4>{certificate.organization}</h4>
 
         <p>{certificate.description}</p>
 
         <button
           type="button"
-          className="stack-view-button"
+          className="certificate-view-button"
           onClick={() => onView(certificate)}
         >
           View Certificate
-          <FaExternalLinkAlt />
         </button>
       </div>
     </motion.article>
   );
 }
 
-/* MAIN CERTIFICATES COMPONENT */
+/* =========================================
+   MAIN CERTIFICATES COMPONENT
+========================================= */
 
 export default function Certificates() {
-  const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedCertificate, setSelectedCertificate] =
     useState(null);
 
   const reduceMotion = useReducedMotion();
 
-  const total = certificates.length;
+  useEffect(() => {
+    if (!selectedCertificate) return;
 
-  const nextCertificate = () => {
-    setCurrentIndex((current) => (current + 1) % total);
-  };
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setSelectedCertificate(null);
+      }
+    };
 
-  const previousCertificate = () => {
-    setCurrentIndex((current) => (current - 1 + total) % total);
-  };
+    window.addEventListener("keydown", handleKeyDown);
 
-  const visibleCards = Array.from(
-    { length: Math.min(3, total) },
-    (_, position) => {
-      const index = (currentIndex + position) % total;
-
-      return {
-        certificate: certificates[index],
-        position,
-      };
-    }
-  );
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedCertificate]);
 
   return (
     <section className="certificates" id="certificates">
       <div className="certificates-container">
 
-        {/* Heading */}
+        {/* Section Heading */}
 
         <motion.div
           className="certificates-heading"
           initial={reduceMotion ? false : { opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: 0.6 }}
         >
-          
-          <h2>
-            Certificates
-          </h2>
 
+          <h2>Certificates</h2>
+          
           <span className="certificates-subtitle">
             MY ACHIEVEMENTS
           </span>
 
         </motion.div>
 
-        {/* Swipeable Card Stack */}
+        {/* Certificate Grid */}
 
-        <div className="certificate-stack-area">
-
-          <div
-            className="certificate-stack"
-            aria-label="Swipeable certificate gallery"
-          >
-            {visibleCards
-              .slice()
-              .reverse()
-              .map(({ certificate, position }) => (
-                <CertificateCard
-                  key={certificate.id}
-                  certificate={certificate}
-                  position={position}
-                  onSwipe={nextCertificate}
-                  onView={setSelectedCertificate}
-                  reduceMotion={reduceMotion}
-                />
-              ))}
-          </div>
-
-          {/* Navigation */}
-
-          <div className="stack-controls">
-
-            <button
-              type="button"
-              className="stack-arrow"
-              onClick={previousCertificate}
-              aria-label="Previous certificate"
-            >
-              <FaChevronLeft />
-            </button>
-
-            <div className="stack-pagination">
-              {certificates.map((certificate, index) => (
-                <button
-                  key={certificate.id}
-                  type="button"
-                  className={`stack-dot ${
-                    currentIndex === index ? "active" : ""
-                  }`}
-                  onClick={() => setCurrentIndex(index)}
-                  aria-label={`Show certificate ${certificate.id}`}
-                  aria-current={
-                    currentIndex === index ? "true" : undefined
-                  }
-                />
-              ))}
-            </div>
-
-            <button
-              type="button"
-              className="stack-arrow"
-              onClick={nextCertificate}
-              aria-label="Next certificate"
-            >
-              <FaChevronRight />
-            </button>
-
-          </div>
-
+        <div className="certificates-grid">
+          {certificates.map((certificate, index) => (
+            <CertificateCard
+              key={certificate.id}
+              certificate={certificate}
+              index={index}
+              onView={setSelectedCertificate}
+              reduceMotion={reduceMotion}
+            />
+          ))}
         </div>
       </div>
 
@@ -305,9 +171,13 @@ export default function Certificates() {
         <div
           className="certificate-modal"
           onClick={() => setSelectedCertificate(null)}
+          role="presentation"
         >
           <div
             className="certificate-modal-content"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="certificate-modal-title"
             onClick={(event) => event.stopPropagation()}
           >
             <button
@@ -319,7 +189,13 @@ export default function Certificates() {
               &times;
             </button>
 
-            <h3>{selectedCertificate.title}</h3>
+            <h3 id="certificate-modal-title">
+              {selectedCertificate.title}
+            </h3>
+
+            <p className="certificate-modal-issuer">
+              {selectedCertificate.organization}
+            </p>
 
             <img
               src={selectedCertificate.image}
@@ -333,7 +209,6 @@ export default function Certificates() {
               className="certificate-open-link"
             >
               Open Full Certificate
-              <FaExternalLinkAlt />
             </a>
           </div>
         </div>
