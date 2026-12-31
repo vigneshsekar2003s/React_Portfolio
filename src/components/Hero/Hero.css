@@ -458,3 +458,121 @@
     transition: none;
   }
 }
+
+
+
+/* =========================================
+   HOLOGRAPHIC CIRCUIT ANIMATIONS
+========================================= */
+
+.profile-tech-svg {
+  overflow: visible;
+}
+
+/* Rotating circular details */
+
+.orbit-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ring-one {
+  animation: orbitRotate 24s linear infinite;
+}
+
+.ring-two {
+  animation: orbitRotateReverse 35s linear infinite;
+}
+
+.ring-three {
+  animation: orbitRotate 45s linear infinite;
+}
+
+/* Moving circuit energy */
+
+.circuit-flow {
+  stroke-dasharray: 12 9;
+  animation: circuitEnergy 3s linear infinite;
+}
+
+.reverse-flow {
+  animation-direction: reverse;
+}
+
+/* Pulsing energy points */
+
+.energy-points {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: energyPulse 2s ease-in-out infinite alternate;
+}
+
+/* Keyframes */
+
+@keyframes orbitRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitRotateReverse {
+  from {
+    transform: rotate(360deg);
+  }
+
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes circuitEnergy {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes energyPulse {
+  from {
+    opacity: 0.55;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 768px) {
+  .profile-tech-frame {
+    width: 100%;
+    aspect-ratio: 1.4 / 1;
+  }
+
+  .profile-tech-svg {
+    opacity: 0.95;
+  }
+
+  .profile-tech-frame .image-circle {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ring,
+  .circuit-flow,
+  .energy-points {
+    animation: none;
+  }
+}
